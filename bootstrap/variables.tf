@@ -8,9 +8,9 @@ variable "state_bucket_name" {
   description = "Globally unique name for the Terraform state bucket"
 }
 
-variable "github_repository" {
+variable "github_sub_prefix" {
   type        = string
-  description = "GitHub repository allowed to assume the roles, as owner/name"
+  description = "Your repository's OIDC subject prefix: gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix"
 }
 
 variable "github_environment" {

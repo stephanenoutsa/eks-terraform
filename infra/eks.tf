@@ -10,6 +10,12 @@ module "eks" {
 
   endpoint_public_access = true
 
+  # EKS already encrypts Kubernetes secrets with an AWS-managed key. A custom
+  # KMS key would make whoever runs Terraform its administrator: the plan role
+  # in PRs, the apply role on merge, so every plan would show a policy change.
+  create_kms_key    = false
+  encryption_config = null
+
   # Terraform only talks to AWS APIs here, never to the Kubernetes API,
   # so the pipeline roles don't need cluster access. Only you do.
   enable_cluster_creator_admin_permissions = false
